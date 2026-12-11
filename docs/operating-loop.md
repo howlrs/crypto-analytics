@@ -48,7 +48,7 @@ python3 -m research_loop.registry annotate --kind deploy --title "…" --refs H-
 | `unknown` | まだ値がない。**値を入れず**、`how_to_measure` に測り方を書く |
 
 - 分からない値を、もっともらしい数字で埋めない。`unknown` に値が入っていると検査が失敗する。
-- 台帳はコードの定数を写したもので、コードは台帳を読まない。封印済みのスクリプト（`liq_reversion.py`、`crowding_signals.py`）の定数は変えない。
+- 台帳はコードの定数を写したもので、分析のコードは台帳を読まない（読むのは `research_loop/` の道具とそのテスト `tests/` だけで、振り返りの定期実行 `research_loop/paseo_review.py` は `loop.review_interval_days` を台帳から読む）。封印済みのスクリプト（`liq_reversion.py`、`crowding_signals.py`）の定数は変えない。
   新しい分析で既定値を置くときは、根拠にした台帳の id を文書に書く。
 - `assumed` を `measured` に置き換えたら、`as_of` と `source` を更新し、`annotate --kind data` を 1 行残す。
 - `used_by` は、その値に依存するファイル。値が変わったときに見直す範囲になる。

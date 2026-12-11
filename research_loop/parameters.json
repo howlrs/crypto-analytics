@@ -132,8 +132,8 @@
       "value": 0.333,
       "unit": "percent",
       "status": "documented",
-      "as_of": "2026-11-21",
-      "source": "Bybit の instruments-info API（https://api.bybit.com/v5/market/instruments-info?category=linear、BTCUSDT・ETHUSDT の upperFundingRate・lowerFundingRate、2026-11-21 に取得）",
+      "as_of": "2026-12-07",
+      "source": "Bybit の instruments-info API（https://api.bybit.com/v5/market/instruments-info?category=linear、BTCUSDT・ETHUSDT の upperFundingRate・lowerFundingRate、2026-12-07 に取得）",
       "used_by": [],
       "note": "以前の値は 0.5。2026-11-21 の API は、BTCUSDT・ETHUSDT とも上限 0.00333（比率、0.333%）を返した。HYPEUSDT は 0.0063（0.63%）で、この値の対象外。間隔は 8 時間（fundingInterval 480 分）"
     },
@@ -151,12 +151,13 @@
       "id": "margin.bybit.collateral_haircut",
       "group": "margin",
       "name": "Bybit 統合口座の担保掛目（現物を先物の証拠金に算入する率）",
-      "value": {"BTC": 0.98, "ETH": "0.98 から数量帯で 0.80 まで逓減", "USDT": 1.0},
+      "value": {"BTC": 0.98, "ETH": "数量帯（ETH）ごとに 0〜2,700 は 0.98、2,700〜13,000 は 0.95、13,000〜22,000 は 0.90、22,000〜99,999,999,999 は 0.80、99,999,999,999 以上は 0", "USDT": 1.0},
       "unit": "ratio",
       "status": "measured",
-      "as_of": "2026-08-11",
-      "source": "Bybit の公開 API（2026-08-11）。掛目は予告なく改定されることがある",
-      "used_by": []
+      "as_of": "2026-12-07",
+      "source": "Bybit の公開 API（https://api.bybit.com/v5/spot-margin-trade/collateral?currency=BTC・ETH・USDT の collateralRatioList、2026-12-07 に取得）。掛目は予告なく改定されることがある",
+      "used_by": [],
+      "note": "以前の ETH の値は「0.98 から数量帯で 0.80 まで逓減」"
     },
     {
       "id": "margin.sizing.collateral_haircut_scenarios",
@@ -176,8 +177,8 @@
       "value": 0.33,
       "unit": "percent",
       "status": "documented",
-      "as_of": "2026-11-21",
-      "source": "Bybit の risk-limit API（https://api.bybit.com/v5/market/risk-limit?category=linear、BTCUSDT・ETHUSDT の isLowestRisk=1 の段、2026-11-21 に取得）。当初証拠金率は 0.66%",
+      "as_of": "2026-12-07",
+      "source": "Bybit の risk-limit API（https://api.bybit.com/v5/market/risk-limit?category=linear、BTCUSDT・ETHUSDT の isLowestRisk=1 の段、2026-12-07 に取得）。当初証拠金率は 0.66%",
       "used_by": [],
       "note": "以前の値は維持 0.5%・当初 1.0%。現在その率は 2 段目（リスク上限 BTCUSDT 200 万、ETHUSDT 90 万 USDT まで）の値で、最下位の段（リスク上限 30 万 USDT まで）は BTCUSDT・ETHUSDT とも維持 0.33%・当初 0.66%"
     },
